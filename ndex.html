@@ -1,0 +1,159 @@
+
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>یک نامه برای هستی 💌</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+:root{--ink:#542b2c;--paper:#fff1dc;--gold:#e7bd83;--rose:#9f3444}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff4e8;font-family:Vazirmatn,Tahoma,sans-serif;background:radial-gradient(circle at 20% 15%,#71313a 0,transparent 28%),radial-gradient(circle at 85% 80%,#54232e 0,transparent 30%),linear-gradient(135deg,#170f17,#32151e 55%,#140f17);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.3;background-image:radial-gradient(#ffd9a8 1px,transparent 1px);background-size:45px 45px}
+main{width:min(920px,92vw);margin:auto;padding:48px 0 70px;text-align:center}
+.kicker{color:#eac99e;letter-spacing:2px;font-size:.85rem}
+h1{font-size:clamp(1.7rem,5vw,3rem);margin:8px 0 12px}
+.sub{color:#e8c9bc;margin:0 auto 34px;max-width:560px;line-height:2}
+.scene{height:350px;display:grid;place-items:center;perspective:1000px;position:relative}
+.envelope{width:min(440px,88vw);height:260px;position:relative;cursor:pointer;filter:drop-shadow(0 22px 24px #0008);transition:transform .35s}
+.envelope:hover{transform:translateY(-5px)}
+.env-back{position:absolute;inset:0;background:#c78d65;border-radius:8px}
+.env-front{position:absolute;inset:0;background:linear-gradient(145deg,#e7bd91,#bd805e);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:8px}
+.flap{position:absolute;inset:0;background:linear-gradient(145deg,#f1d0a6,#d69e73);clip-path:polygon(0 0,100% 0,50% 59%);transform-origin:top;transition:transform .9s ease;z-index:4}
+.seal{position:absolute;z-index:5;left:50%;top:58%;transform:translate(-50%,-50%);width:65px;height:65px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#d86b69,#76202c 70%);border:3px solid #e8b88b;box-shadow:0 3px 8px #54202a;color:#ffe4c5;font-size:30px}
+.env-label{position:absolute;z-index:6;top:24px;left:50%;transform:translateX(-50%);background:#f7dfbd;color:#623b32;padding:8px 25px;border:1px dashed #b77c58;box-shadow:0 3px 7px #70412b55;font-weight:700;font-size:1.2rem}
+.env-label:after{content:"";position:absolute;inset:-5px;border:1px solid #f4d7ae;transform:rotate(-2deg);pointer-events:none}
+.click-hint{margin-top:-12px;color:#f1c99b;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.5;transform:translateY(4px)}}
+.letter-wrap{width:min(720px,92vw);margin:0 auto;display:none;position:relative}
+.letter{background:linear-gradient(135deg,#fff1d9,#f2d5b3);color:var(--ink);padding:clamp(25px,6vw,55px);border-radius:4px;box-shadow:0 18px 55px #0008;position:relative;line-height:2.35;text-align:right}
+.letter:before{content:"";position:absolute;inset:12px;border:1px solid #c99b70;pointer-events:none}
+.letter h2{text-align:center;margin:0 0 20px;font-size:1.65rem}
+.letter p{margin:12px 0}
+.signature{text-align:center;color:#8f3442;font-weight:800;font-size:1.15rem;margin-top:22px}
+.tear-top,.tear-bottom{position:absolute;left:0;width:100%;height:50%;z-index:2;pointer-events:none;background:linear-gradient(135deg,#fff1d9,#f2d5b3)}
+.tear-top{top:0;clip-path:polygon(0 0,100% 0,100% 100%,92% 96%,85% 100%,77% 95%,69% 100%,60% 95%,51% 100%,42% 95%,33% 100%,23% 95%,14% 100%,7% 95%,0 100%)}
+.tear-bottom{bottom:0;clip-path:polygon(0 0,7% 5%,14% 0,23% 5%,33% 0,42% 5%,51% 0,60% 5%,69% 0,77% 5%,85% 0,92% 5%,100% 0,100% 100%,0 100%)}
+.letter.reveal .tear-top{animation:tearUp 1.25s .1s forwards}
+.letter.reveal .tear-bottom{animation:tearDown 1.25s .1s forwards}
+@keyframes tearUp{to{transform:translateY(-115%) rotate(-4deg);opacity:0}}
+@keyframes tearDown{to{transform:translateY(115%) rotate(4deg);opacity:0}}
+.letter-content{opacity:0;transform:translateY(14px);transition:opacity .8s 1s,transform .8s 1s;position:relative;z-index:1}
+.letter.reveal .letter-content{opacity:1;transform:none}
+.gallery{display:none;margin:48px auto 0}
+.gallery h2{color:#f2d2a8}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px;margin-top:20px}
+.photo{min-height:180px;border:8px solid #fff0dc;background:linear-gradient(145deg,#a84b55,#e5a879 55%,#56313a);color:#fff7e9;display:grid;place-items:center;position:relative;box-shadow:0 8px 20px #0005;overflow:hidden}
+.photo:nth-child(even){transform:rotate(2deg)}.photo:nth-child(odd){transform:rotate(-2deg)}
+.photo span{font-size:2.4rem}.photo small{position:absolute;bottom:8px;background:#4b2229aa;padding:4px 10px;border-radius:20px}
+.upload{display:inline-block;margin-top:20px;padding:11px 18px;border:1px solid #e8c99e;border-radius:30px;color:#f7dfc1;cursor:pointer}
+input[type=file]{display:none}
+footer{color:#c9a99a;font-size:.8rem;margin-top:55px}
+button{font:inherit}
+@media(max-width:500px){main{padding-top:30px}.scene{height:300px}.envelope{height:210px}.env-label{top:18px}.seal{top:59%}}
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">یک یادگاری کوچک برای یک آدم بزرگ</div>
+  <h1>برای آبجی عزیزم ❤️</h1>
+  <p class="sub">یه سال پر از خاطره… و یه نامه که فقط برای تو نوشته شده.</p>
+
+  <section class="scene" id="scene">
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="باز کردن نامه">
+      <div class="env-back"></div>
+      <div class="env-front"></div>
+      <div class="flap" id="flap"></div>
+      <div class="env-label">هستی ♡</div>
+      <div class="seal">♥</div>
+    </div>
+  </section>
+
+  <div class="click-hint" id="hint">برای باز کردن نامه روی پاکت کلیک کن ✨</div>
+
+  <section class="letter-wrap" id="letterWrap">
+    <article class="letter" id="letter">
+      <div class="tear-top"></div>
+      <div class="tear-bottom"></div>
+      <div class="letter-content">
+        <h2>یک نامه کوچیک برای عزیزترین رفیق زندگیم ♡</h2>
+        <p>یک سال گذشت؛ یک سال پر از حرف، خنده، شیطنت و لحظه‌هایی که شاید برای بقیه معمولی باشن، اما برای من قشنگ و به‌یادموندنی‌ان.</p>
+        <p>ممنونم که توی این یک سال، با بودنت کلی خاطره‌ی قشنگ ساختی. شاید نتونم همه‌ی حس خوب این رفاقت رو توی چند خط جا بدم، ولی می‌خوام بدونی بودنت برام ارزشمنده.</p>
+        <p>امیدوارم این فقط شروع سال‌های بیشتری از خنده‌ها، حرف‌ها و خاطره‌های دونفره‌مون باشه.</p>
+        <div class="signature">سالگرد دوستی‌مون مبارک، آبجی جانم ❤️</div>
+      </div>
+    </article>
+  </section>
+
+  <section class="gallery" id="gallery">
+    <h2>یک سال، کلی خاطره… 🌹</h2>
+    <p>این قاب‌ها فعلاً جای عکس‌های واقعی شما هستن.</p>
+    <div class="photos" id="photos">
+      <div class="photo"><span>🌷</span><small>یک خاطره قشنگ</small></div>
+      <div class="photo"><span>🌸</span><small>لحظه‌های دونفره</small></div>
+      <div class="photo"><span>🌹</span><small>خنده‌های همیشگی</small></div>
+    </div>
+    <label class="upload">＋ انتخاب عکس‌های خاطرات<input id="photoInput" type="file" accept="image/*" multiple></label>
+  </section>
+
+  <footer>با کلی عشق، برای یک سال رفاقت قشنگ 💌</footer>
+</main>
+
+<script>
+const envelope=document.getElementById('envelope');
+const flap=document.getElementById('flap');
+let opened=false;
+
+function openLetter(){
+ if(opened)return;
+ opened=true;
+ flap.style.transform='rotateX(180deg)';
+ document.getElementById('hint').style.display='none';
+
+ setTimeout(()=>{
+  document.getElementById('scene').style.display='none';
+  const wrap=document.getElementById('letterWrap');
+  wrap.style.display='block';
+  requestAnimationFrame(()=>document.getElementById('letter').classList.add('reveal'));
+
+  setTimeout(()=>{
+   document.getElementById('gallery').style.display='block';
+   document.getElementById('gallery').scrollIntoView({behavior:'smooth',block:'start'});
+  },2400);
+ },650);
+}
+
+envelope.addEventListener('click',openLetter);
+envelope.addEventListener('keydown',e=>{
+ if(e.key==='Enter'||e.key===' '){
+  e.preventDefault();
+  openLetter();
+ }
+});
+
+document.getElementById('photoInput').addEventListener('change',e=>{
+ const files=[...e.target.files];
+ if(!files.length)return;
+ const area=document.getElementById('photos');
+ area.innerHTML='';
+
+ files.forEach(file=>{
+  const url=URL.createObjectURL(file);
+  const card=document.createElement('div');
+  const img=document.createElement('img');
+  const cap=document.createElement('small');
+
+  card.className='photo';
+  card.style.padding='0';
+  img.src=url;
+  img.alt='خاطره';
+  img.style.cssText='width:100%;height:180px;object-fit:cover';
+  cap.textContent=file.name.replace(/\.[^.]+$/,'');
+  card.append(img,cap);
+  area.append(card);
+ });
+});
+</script>
+</body>
+</html>
